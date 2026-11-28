@@ -31,6 +31,10 @@
         th, td { border: 1px solid var(--gray-light); padding: 12px; text-align: left; }
         th { background: var(--primary); color: var(--white); }
         td { color: var(--gray); }
+            @media (max-width: 480px) {
+            body { padding: 28px 16px; }
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
     </style>
 </head>
 <body>

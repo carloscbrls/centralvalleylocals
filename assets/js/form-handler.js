@@ -6,37 +6,38 @@ import { supabase } from './supabase-client.js';
 // Business submission form
 async function handleBusinessSubmit(event) {
     event.preventDefault();
-    
+
     const form = event.target;
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
-    
+
     // Show loading state
     submitBtn.textContent = 'Submitting...';
     submitBtn.disabled = true;
-    
-    // Collect form data
-    const formData = {
-        name: form.business_name.value,
-        slug: form.business_name.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').trim('-'),
-        category_id: await getCategoryId(form.category.value),
-        description: form.services.value || `Local business in ${form.city.value}`,
-        phone: form.phone.value,
-        email: form.email.value,
-        website: form.website.value,
-        address: form.address.value,
-        city: form.city.value,
-        state: 'CA',
-        zip_code: form.zip.value,
-        is_active: false, // Needs approval
-        is_featured: false
-    };
-    
+
     try {
+        // Collect form data (inside the try: a failed category lookup or a
+        // network error must land in the catch, never in silence)
+        const formData = {
+            name: form.business_name.value,
+            slug: form.business_name.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').trim('-'),
+            category_id: await getCategoryId(form.category.value),
+            description: form.services.value || `Local business in ${form.city.value}`,
+            phone: form.phone.value,
+            email: form.email.value,
+            website: form.website.value,
+            address: form.address.value,
+            city: form.city.value,
+            state: 'CA',
+            zip_code: form.zip.value,
+            is_active: false, // Needs approval
+            is_featured: false
+        };
+
         const { data, error } = await supabase
             .from('businesses')
             .insert([formData]);
-        
+
         if (error) throw error;
         
         // Show success
@@ -144,15 +145,21 @@ async function handleReviewSubmit(event) {
     }
 }
 
-// Helper: Get category ID from slug
+// Helper: Get category ID from slug (never throws — a failed lookup
+// must not take the whole submission down with it)
 async function getCategoryId(slug) {
-    const { data } = await supabase
-        .from('categories')
-        .select('id')
-        .eq('slug', slug)
-        .single();
-    
-    return data?.id || null;
+    try {
+        const { data, error } = await supabase
+            .from('categories')
+            .select('id')
+            .eq('slug', slug)
+            .single();
+
+        if (error) return null;
+        return data?.id || null;
+    } catch {
+        return null;
+    }
 }
 
 // Helper: Show success message
@@ -196,6 +203,8 @@ function initForms() {
     const businessForm = document.getElementById('business-submit-form');
     if (businessForm) {
         businessForm.addEventListener('submit', handleBusinessSubmit);
+        // Tell the inline fallback in submit.html the real handler is live
+        window.__cvlFormReady = true;
     }
     
     const leadForm = document.getElementById('lead-form');

@@ -419,6 +419,23 @@
         </div>
     </footer>
 
+    <script>
+        // Fallback: if the module handler (Supabase) fails to load at all,
+        // never let the form submit into the void — show the honest error
+        // with the email path instead. Stands down when the real handler
+        // has attached (it sets window.__cvlFormReady).
+        document.getElementById('business-submit-form').addEventListener('submit', function (event) {
+            if (window.__cvlFormReady) return;
+            event.preventDefault();
+            if (document.querySelector('.form-error')) return;
+            var container = document.createElement('div');
+            container.className = 'form-error';
+            container.innerHTML = '<div class="error-message"><span class="error-icon">!</span><p>Your application could not be sent just now. Please email your details to <a href="mailto:info@centralvalleylocals.com">info@centralvalleylocals.com</a> and we will take it from there.</p></div>';
+            var form = document.getElementById('business-submit-form');
+            form.parentNode.insertBefore(container, form.nextSibling);
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
     <script type="module" src="assets/js/form-handler.js"></script>
 </body>
 </html>
