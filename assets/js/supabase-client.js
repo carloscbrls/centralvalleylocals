@@ -4,8 +4,11 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
 // Supabase Configuration
-const SUPABASE_URL = 'https://nktjzwwenmefadtavahn.supabase.co'
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rdGp6d3dlbm1lZmFkdGF2YWhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDU0NjY2NjgsImV4cCI6MjA2MTA0MjY2OH0.4hVqTgd3Vb0lOqpN0XjRlQJZGqR0Zm0W8RjZQGJZGJM'
+// Backend moved to cc3po-ops (2026-11-27): the form's tables now live in the
+// fleet's own Supabase project, reached via its custom domain. The key is the
+// project's publishable key — public by design; RLS is the boundary.
+const SUPABASE_URL = 'https://api.cc3po.com'
+const SUPABASE_ANON_KEY = 'sb_publishable_dNkzT9Le1oI0oSIZ9U_QFQ_6o4P6jIY'
 
 // Initialize Supabase client
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
