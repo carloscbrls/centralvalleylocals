@@ -41,6 +41,8 @@ img { max-width: 100%; }
 .nav-links { display: flex; align-items: center; gap: 8px 28px; flex-wrap: wrap; }
 .nav-links a { color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 2px; display: inline-block; }
 .nav-links a:hover { color: var(--white); }
+.nav-links a.btn-primary { color: var(--primary-dark); }
+.nav-links a.btn-primary:hover { color: var(--primary-dark); background: var(--accent-light); }
 
 /* ===== BUTTONS ===== */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius); font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; min-height: 44px; }
